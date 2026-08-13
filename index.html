@@ -15,7 +15,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Barbershop", "name": "Natalies Barbers", "telephone": "01563 538222", "address": {"@type": "PostalAddress", "streetAddress": "71 Whatriggs Rd, Kilmarnock KA1 3RB"}, "openingHours": "Mo-Sa 09:00-18:00", "priceRange": "$$", "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "353"}, "image": "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnjZusW5Huhy-3NrFt6Zj2Rw-Xq3n1TC_PUykX1xxt2NAFPnIyKr4Hq8DI1cnctEI849uUa4ld__hwRqS16vkSuEbab06cJEGnhlrTPycDmNvbL5wJq9qzLiMIjc51ltN-gYEMq=w1200-h800-k-no-p-k-no", "url": "https://asilvani92-png.github.io/natalies-barbers-demo/", "review": [{"@type": "Review", "author": {"@type": "Person", "name": "Graham Liley"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}}, {"@type": "Review", "author": {"@type": "Person", "name": "Phil Edwards"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}}, {"@type": "Review", "author": {"@type": "Person", "name": "Stephanie Thomson"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Barbershop", "name": "Natalies Barbers", "telephone": "01563 538222", "address": {"@type": "PostalAddress", "streetAddress": "71 Whatriggs Rd, Kilmarnock KA1 3RB"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "18:00"}], "areaServed": {"@type": "Place", "name": "Ayrshire"}, "priceRange": "$$", "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "353"}, "image": "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnjZusW5Huhy-3NrFt6Zj2Rw-Xq3n1TC_PUykX1xxt2NAFPnIyKr4Hq8DI1cnctEI849uUa4ld__hwRqS16vkSuEbab06cJEGnhlrTPycDmNvbL5wJq9qzLiMIjc51ltN-gYEMq=w1200-h800-k-no-p-k-no", "url": "https://asilvani92-png.github.io/natalies-barbers-demo/", "geo": {"@type": "GeoCoordinates", "latitude": "55.5920075", "longitude": "-4.4881619"}, "review": [{"@type": "Review", "author": {"@type": "Person", "name": "Graham Liley"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}}, {"@type": "Review", "author": {"@type": "Person", "name": "Phil Edwards"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}}, {"@type": "Review", "author": {"@type": "Person", "name": "Stephanie Thomson"}, "reviewRating": {"@type": "Rating", "ratingValue": "5"}}]}</script>
 <style>
   :root {
     --ink: #0d0d0f;
@@ -60,6 +60,7 @@
   .hero h1 { font-size:clamp(2.6rem, 7vw, 4.6rem); line-height:1.05; font-weight:800; margin-bottom:20px; max-width:16ch; }
   .hero-sub { font-size:clamp(1.05rem, 2.2vw, 1.35rem); color:var(--ivory); opacity:0.92; max-width:52ch; margin-bottom:32px; }
   .hero-cta { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px; }
+  .hero-price { font-size:0.85rem; color:var(--muted); margin-top:-24px; margin-bottom:28px; }
   .rating-badge { display:inline-flex; align-items:center; gap:12px; background:rgba(255,255,255,0.06); border:1px solid var(--line); border-radius:14px; padding:12px 18px; }
   .rating-badge .stars { color:var(--gold-2); letter-spacing:2px; font-size:1.05rem; }
   .rating-badge b { font-size:1.35rem; font-family:'Playfair Display',serif; }
@@ -104,6 +105,15 @@
   .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:44px; }
   @media (max-width:760px){ .gallery { grid-template-columns:repeat(2,1fr); } }
   .gallery img { aspect-ratio:4/3; object-fit:cover; border-radius:14px; border:1px solid var(--line); }
+
+  /* signature looks */
+  .looks-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:44px; }
+  @media (max-width:760px){ .looks-grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .looks-grid { grid-template-columns:1fr; } }
+  .look-card { background:var(--ink-2); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .look-card img { aspect-ratio:4/3; object-fit:cover; width:100%; display:block; }
+  .look-card .cap { padding:14px 18px; font-size:0.92rem; color:var(--ivory); }
+  .look-card .cap b { color:var(--gold-2); }
 
   /* visit */
   .visit-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:44px; }
@@ -167,6 +177,7 @@
       <a class="btn btn-gold" href="tel:01563 538222">Call 01563 538222</a>
       <a class="btn btn-ghost" href="https://nataliesbarbers.nearcut.com/" target="_blank" rel="noopener">Book Online</a>
     </div>
+    
     <div class="rating-badge">
       <span class="stars">★★★★★</span>
       <div><b>5.0</b><small>353 Google reviews · real customers</small></div>
@@ -215,6 +226,19 @@
       <div class="review-card reveal reveal-rev"><div class="stars">★★★★★</div><blockquote>“Fabulous, one of the best hair cuts I have had for some time, I am so pleased. Natalie is also a great conversationalist and very personable too. She is now my go-to barber. Very highly recommended.”</blockquote><div class="who"><b>Graham Liley</b> · 4 months ago</div></div>
 <div class="review-card reveal reveal-rev"><div class="stars">★★★★★</div><blockquote>“Amazing staff, such great banter. Took my 2 year old son in for his first cut. Were so nice and friendly.”</blockquote><div class="who"><b>Phil Edwards</b> · 4 months ago</div></div>
 <div class="review-card reveal reveal-rev"><div class="stars">★★★★★</div><blockquote>“Kristi did an amazing job with my son’s first haircut! She was patient, gentle, and made the experience so special. The haircut turned out perfect, and I couldn’t be happier. Highly recommend!!”</blockquote><div class="who"><b>Stephanie Thomson</b> · 7 months ago</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="looks" style="background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="container">
+    <div class="eyebrow">Signature looks</div>
+    <h2 class="serif">Looks our clients love</h2>
+    <div class="looks-grid">
+      <div class="look-card reveal"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnjZusW5Huhy-3NrFt6Zj2Rw-Xq3n1TC_PUykX1xxt2NAFPnIyKr4Hq8DI1cnctEI849uUa4ld__hwRqS16vkSuEbab06cJEGnhlrTPycDmNvbL5wJq9qzLiMIjc51ltN-gYEMq=w1200-h800-k-no" alt="Gents&#x27; Haircuts" loading="lazy"><div class="cap"><b>Gents&#x27; Haircuts</b></div></div>
+<div class="look-card reveal"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWn_lT63u9quKDPSqKqd-B03F8IRwzsTuQysICvgtPS9BWkPY0R-_JVZiXOgeNzwyVn5C0T26X60RF72EfohQimCKwRifczDFP6T4nJktTZ95dAIlD2IQ2Wxr0zeoOtCghDPZ7ldvA=w1200-h800-k-no" alt="Skin Fades" loading="lazy"><div class="cap"><b>Skin Fades</b></div></div>
+<div class="look-card reveal"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlTNBDxzBqYVYW_SymypSDXtpHflEAS3QwFD2oUgtkCTgB2_Xvy24yRxDgourr2Kz2z_thN8glSfHj2taCd402jtnl5CHznIWN0SFzB0pgw_e7Hto6XTtTeVim8c4c0BpM8mOWt=w1200-h800-k-no-p-k-no" alt="Beard Trims" loading="lazy"><div class="cap"><b>Beard Trims</b></div></div>
+<div class="look-card reveal"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlMr7VXkDiMfbJPm0q2GgZ5SMwAFOVcJ_xZJ31A9UKkPJW-SEE_tzEZ3esQgE9v29-Gwe8GKrCPgsrSJUmdJUk3RRU4U9GfVgqxcKMdJThbjcX8KKio46v4CEy8JAgT9HnGpm0=w1200-h800-k-no-p-k-no" alt="Kids&#x27; First Cuts" loading="lazy"><div class="cap"><b>Kids&#x27; First Cuts</b></div></div>
     </div>
   </div>
 </section>
