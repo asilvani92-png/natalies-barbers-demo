@@ -8,6 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta property="og:title" content="Natalies Barbers — Kilmarnock's 5-Star Barbershop">
+<meta property="og:description" content="Natalies Barbers, Kilmarnock — rated 5.0 from 353 Google reviews. Gents' haircuts, skin fades, beard trims and kids' first cuts. Call 01563 538222 or book online.">
+<meta property="og:image" content="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnjZusW5Huhy-3NrFt6Zj2Rw-Xq3n1TC_PUykX1xxt2NAFPnIyKr4Hq8DI1cnctEI849uUa4ld__hwRqS16vkSuEbab06cJEGnhlrTPycDmNvbL5wJq9qzLiMIjc51ltN-gYEMq=w1200-h800-k-no-p-k-no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Barbershop", "name": "Natalies Barbers", "telephone": "01563 538222", "address": {"@type": "PostalAddress", "streetAddress": "71 Whatriggs Rd, Kilmarnock KA1 3RB"}, "openingHours": "Mo-Sa 09:00-18:00", "priceRange": "$$", "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "353"}}</script>
 <style>
   :root {
     --ink: #0d0d0f;
@@ -45,7 +53,7 @@
   /* hero */
   .hero { position:relative; min-height:88vh; display:flex; align-items:center; overflow:hidden; }
   .hero-bg { position:absolute; inset:0; }
-  .hero-bg img { width:100%; height:100%; object-fit:cover; filter:brightness(0.42) saturate(0.85); }
+  .hero-bg img { width:100%; height:100%; object-fit:cover; filter:brightness(0.42) saturate(0.85); aspect-ratio:16/9; }
   .hero-bg::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,13,15,0.35) 0%, rgba(13,13,15,0.75) 100%); }
   .hero-content { position:relative; z-index:2; padding:90px 24px; max-width:1120px; margin:0 auto; width:100%; }
   .hero-kicker { display:inline-flex; align-items:center; gap:8px; font-size:0.8rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-2); margin-bottom:18px; }
@@ -115,6 +123,25 @@
   footer { border-top:1px solid var(--line); padding:44px 0 64px; }
   .footer-inner { max-width:1120px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; color:var(--muted); font-size:0.9rem; }
   .footer-inner b { color:var(--ivory); }
+
+  /* scroll reveal */
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+  .reveal-svc { transition-delay:.05s; }
+  .reveal-rev { transition-delay:.1s; }
+  .reveal-gal { transition-delay:.15s; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+
+  /* sticky mobile CTA */
+  .mobile-cta-bar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:100;
+    background:rgba(13,13,15,0.94); backdrop-filter:blur(10px);
+    border-top:1px solid var(--gold); padding:12px 16px;
+    align-items:center; justify-content:space-between; gap:12px; font-size:0.9rem; }
+  .mobile-cta-bar .big-btn { background:var(--gold); color:#141414; border:none;
+    padding:12px 20px; border-radius:999px; font-weight:700; font-size:0.95rem; flex:1; text-align:center; }
+  .mobile-cta-bar .big-btn:hover { background:var(--gold-2); }
+  .mobile-cta-bar .sm-link { color:var(--ivory); opacity:0.8; font-size:0.82rem; }
+  @media (max-width:760px){ .mobile-cta-bar { display:flex; } body { padding-bottom:64px; } }
 </style>
 </head>
 <body>
@@ -130,7 +157,7 @@
 </div>
 
 <header class="hero">
-  <div class="hero-bg"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnjZusW5Huhy-3NrFt6Zj2Rw-Xq3n1TC_PUykX1xxt2NAFPnIyKr4Hq8DI1cnctEI849uUa4ld__hwRqS16vkSuEbab06cJEGnhlrTPycDmNvbL5wJq9qzLiMIjc51ltN-gYEMq=w1200-h800-k-no-p-k-no" alt="Natalies Barbers"></div>
+  <div class="hero-bg"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnjZusW5Huhy-3NrFt6Zj2Rw-Xq3n1TC_PUykX1xxt2NAFPnIyKr4Hq8DI1cnctEI849uUa4ld__hwRqS16vkSuEbab06cJEGnhlrTPycDmNvbL5wJq9qzLiMIjc51ltN-gYEMq=w1200-h800-k-no-p-k-no" alt="Natalies Barbers" fetchpriority="high"></div>
   <div class="hero-content">
     <div class="hero-kicker">Kilmarnock's 5★ Barbershop</div>
     <h1 class="serif">Kilmarnock's 5-Star Barbershop</h1>
@@ -168,12 +195,12 @@
     <div class="eyebrow">Services</div>
     <h2 class="serif">What we do</h2>
     <div class="services-grid">
-      <div class="service-card"><div class="num">01</div><h3>Gents&#x27; Haircuts</h3><p>Precision cuts tailored for modern gentlemen.</p></div>
-<div class="service-card"><div class="num">02</div><h3>Skin Fades</h3><p>Smooth, sharp fades from expert barbers.</p></div>
-<div class="service-card"><div class="num">03</div><h3>Beard Trims</h3><p>Neat, stylish beard shaping with care.</p></div>
-<div class="service-card"><div class="num">04</div><h3>Kids&#x27; First Cuts</h3><p>Gentle, family-friendly cuts for little ones.</p></div>
-<div class="service-card"><div class="num">05</div><h3>Hot Towel Shaves</h3><p>Classic, soothing shaves for a polished finish.</p></div>
-<div class="service-card"><div class="num">06</div><h3>Express Touch-Ups</h3><p>Quick fixes to keep your style on point.</p></div>
+      <div class="service-card reveal reveal-svc"><div class="num">01</div><h3>Gents&#x27; Haircuts</h3><p>Precision cuts tailored for modern gentlemen.</p></div>
+<div class="service-card reveal reveal-svc"><div class="num">02</div><h3>Skin Fades</h3><p>Smooth, sharp fades from expert barbers.</p></div>
+<div class="service-card reveal reveal-svc"><div class="num">03</div><h3>Beard Trims</h3><p>Neat, stylish beard shaping with care.</p></div>
+<div class="service-card reveal reveal-svc"><div class="num">04</div><h3>Kids&#x27; First Cuts</h3><p>Gentle, family-friendly cuts for little ones.</p></div>
+<div class="service-card reveal reveal-svc"><div class="num">05</div><h3>Hot Towel Shaves</h3><p>Classic, soothing shaves for a polished finish.</p></div>
+<div class="service-card reveal reveal-svc"><div class="num">06</div><h3>Express Touch-Ups</h3><p>Quick fixes to keep your style on point.</p></div>
     </div>
   </div>
 </section>
@@ -184,9 +211,9 @@
     <h2 class="serif">Rated 5.0 by real customers</h2>
     <p class="lead">These are actual Google reviews — the same ones people see when they search for a barber in Kilmarnock.</p>
     <div class="reviews-grid">
-      <div class="review-card"><div class="stars">★★★★★</div><blockquote>“Fabulous, one of the best hair cuts I have had for some time, I am so pleased. Natalie is also a great conversationalist and very personable too. She is now my go-to barber. Very highly recommended.”</blockquote><div class="who"><b>Graham Liley</b> · 4 months ago</div></div>
-<div class="review-card"><div class="stars">★★★★★</div><blockquote>“Amazing staff, such great banter. Took my 2 year old son in for his first cut. Were so nice and friendly.”</blockquote><div class="who"><b>Phil Edwards</b> · 4 months ago</div></div>
-<div class="review-card"><div class="stars">★★★★★</div><blockquote>“Kristi did an amazing job with my son’s first haircut! She was patient, gentle, and made the experience so special. The haircut turned out perfect, and I couldn’t be happier. Highly recommend!!”</blockquote><div class="who"><b>Stephanie Thomson</b> · 7 months ago</div></div>
+      <div class="review-card reveal reveal-rev"><div class="stars">★★★★★</div><blockquote>“Fabulous, one of the best hair cuts I have had for some time, I am so pleased. Natalie is also a great conversationalist and very personable too. She is now my go-to barber. Very highly recommended.”</blockquote><div class="who"><b>Graham Liley</b> · 4 months ago</div></div>
+<div class="review-card reveal reveal-rev"><div class="stars">★★★★★</div><blockquote>“Amazing staff, such great banter. Took my 2 year old son in for his first cut. Were so nice and friendly.”</blockquote><div class="who"><b>Phil Edwards</b> · 4 months ago</div></div>
+<div class="review-card reveal reveal-rev"><div class="stars">★★★★★</div><blockquote>“Kristi did an amazing job with my son’s first haircut! She was patient, gentle, and made the experience so special. The haircut turned out perfect, and I couldn’t be happier. Highly recommend!!”</blockquote><div class="who"><b>Stephanie Thomson</b> · 7 months ago</div></div>
     </div>
   </div>
 </section>
@@ -196,10 +223,10 @@
     <div class="eyebrow">Gallery</div>
     <h2 class="serif">Inside the shop</h2>
     <div class="gallery">
-      <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnjZusW5Huhy-3NrFt6Zj2Rw-Xq3n1TC_PUykX1xxt2NAFPnIyKr4Hq8DI1cnctEI849uUa4ld__hwRqS16vkSuEbab06cJEGnhlrTPycDmNvbL5wJq9qzLiMIjc51ltN-gYEMq=w1200-h800-k-no" alt="Natalies Barbers photo" loading="lazy">
-<img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWn_lT63u9quKDPSqKqd-B03F8IRwzsTuQysICvgtPS9BWkPY0R-_JVZiXOgeNzwyVn5C0T26X60RF72EfohQimCKwRifczDFP6T4nJktTZ95dAIlD2IQ2Wxr0zeoOtCghDPZ7ldvA=w1200-h800-k-no" alt="Natalies Barbers photo" loading="lazy">
-<img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlTNBDxzBqYVYW_SymypSDXtpHflEAS3QwFD2oUgtkCTgB2_Xvy24yRxDgourr2Kz2z_thN8glSfHj2taCd402jtnl5CHznIWN0SFzB0pgw_e7Hto6XTtTeVim8c4c0BpM8mOWt=w1200-h800-k-no-p-k-no" alt="Natalies Barbers photo" loading="lazy">
-<img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlMr7VXkDiMfbJPm0q2GgZ5SMwAFOVcJ_xZJ31A9UKkPJW-SEE_tzEZ3esQgE9v29-Gwe8GKrCPgsrSJUmdJUk3RRU4U9GfVgqxcKMdJThbjcX8KKio46v4CEy8JAgT9HnGpm0=w1200-h800-k-no-p-k-no" alt="Natalies Barbers photo" loading="lazy">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWnjZusW5Huhy-3NrFt6Zj2Rw-Xq3n1TC_PUykX1xxt2NAFPnIyKr4Hq8DI1cnctEI849uUa4ld__hwRqS16vkSuEbab06cJEGnhlrTPycDmNvbL5wJq9qzLiMIjc51ltN-gYEMq=w1200-h800-k-no" alt="Natalies Barbers photo" class="reveal reveal-gal" loading="lazy">
+<img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWn_lT63u9quKDPSqKqd-B03F8IRwzsTuQysICvgtPS9BWkPY0R-_JVZiXOgeNzwyVn5C0T26X60RF72EfohQimCKwRifczDFP6T4nJktTZ95dAIlD2IQ2Wxr0zeoOtCghDPZ7ldvA=w1200-h800-k-no" alt="Natalies Barbers photo" class="reveal reveal-gal" loading="lazy">
+<img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlTNBDxzBqYVYW_SymypSDXtpHflEAS3QwFD2oUgtkCTgB2_Xvy24yRxDgourr2Kz2z_thN8glSfHj2taCd402jtnl5CHznIWN0SFzB0pgw_e7Hto6XTtTeVim8c4c0BpM8mOWt=w1200-h800-k-no-p-k-no" alt="Natalies Barbers photo" class="reveal reveal-gal" loading="lazy">
+<img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWlMr7VXkDiMfbJPm0q2GgZ5SMwAFOVcJ_xZJ31A9UKkPJW-SEE_tzEZ3esQgE9v29-Gwe8GKrCPgsrSJUmdJUk3RRU4U9GfVgqxcKMdJThbjcX8KKio46v4CEy8JAgT9HnGpm0=w1200-h800-k-no-p-k-no" alt="Natalies Barbers photo" class="reveal reveal-gal" loading="lazy">
     </div>
   </div>
 </section>
@@ -246,6 +273,20 @@
     <div>★★★★★ 5.0 from 353 Google reviews</div>
   </div>
 </footer>
+
+<div class="mobile-cta-bar">
+  <a class="big-btn" href="tel:01563 538222">✆ Call 01563 538222</a>
+  <a class="sm-link" href="https://nataliesbarbers.nearcut.com/" target="_blank" rel="noopener">Book online →</a>
+</div>
+
+<script>
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+</script>
 
 </body>
 </html>
